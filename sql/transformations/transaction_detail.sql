@@ -1,3 +1,6 @@
+-- Detailed transaction view combining transaction, account,
+-- customer and merchant information.
+
 CREATE OR REPLACE VIEW transaction_detail AS
 SELECT
     t.transaction_id,
@@ -21,5 +24,4 @@ JOIN accounts a
 JOIN customers c
     ON a.customer_id = c.customer_id
 LEFT JOIN merchants m
-    ON t.merchant_id = m.merchant_id
-ORDER BY t.transaction_date;
+    ON t.merchant_id = m.merchant_id;

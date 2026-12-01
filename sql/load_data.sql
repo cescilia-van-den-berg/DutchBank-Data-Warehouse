@@ -1,4 +1,10 @@
 -- Load raw CSV data into PostgreSQL tables
+-- Execute this script using psql from the project root directory.
+--
+-- Tables are loaded in dependency order:
+-- 1. Independent tables
+-- 2. Accounts (references customers and branches)
+-- 3. Transactions (references accounts, merchants and currencies)
 
 \copy customers
 FROM 'data/raw/customers.csv'
